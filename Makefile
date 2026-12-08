@@ -12,3 +12,9 @@ docker-build:
 
 clean:
 	rm -rf node_modules
+
+helm:
+	helm repo add roboshop s3://rdb90-helm/ --force-update
+	helm repo update
+	helm upgrade -i cart roboshop/roboshop -f helm/$(env).yaml
+
