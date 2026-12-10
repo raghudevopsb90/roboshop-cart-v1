@@ -109,6 +109,8 @@ jobs:
       - name: Deploy to dev
         run: |
           helm upgrade -i ${{ env.COMPONENT }} roboshop/roboshop \
+            --namespace roboshop \
+            --create-namespace \
             -f helm/dev.yaml \
             --set image.tag=${{ needs.push-image.outputs.image-tag }}
 
