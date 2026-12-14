@@ -2,6 +2,8 @@ name: cart
 
 on:
   push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
